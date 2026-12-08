@@ -29,9 +29,25 @@ export type ContactHighlight = {
 
 export type EventCard = {
   title: string;
+  /** Human-readable display date, e.g. "Sunday, 20 December 2026". */
   date: string;
+  /**
+   * ISO date (YYYY-MM-DD) of the last day the event counts as upcoming/ongoing,
+   * compared in Asia/Kolkata time. From the next day it moves to Past Events.
+   */
+  endDate: string;
   audience: string;
   summary: string;
+  /** ISO start date (YYYY-MM-DD), used for ordering and structured data. */
+  startDate?: string;
+  organizer?: string;
+  venue?: string;
+  category?: string;
+  poster?: string;
+  posterAlt?: string;
+  posterWidth?: number;
+  posterHeight?: number;
+  featured?: boolean;
 };
 
 export type SocialLink = {
@@ -243,10 +259,30 @@ export const schoolInfo = {
     ],
   },
   eventsPage: {
-    upcoming: [
+    events: [
+      {
+        title: "Urja-26 – Sports Day",
+        date: "Sunday, 20 December 2026",
+        startDate: "2026-12-20",
+        endDate: "2026-12-20",
+        audience: "Little Gems School students and families",
+        organizer: "Little Gems School",
+        venue: "Aditi Lawn",
+        category: "Sports",
+        summary:
+          "Little Gems School presents Urja-26, a celebration of energy, enthusiasm, teamwork and sportsmanship. The event aims to encourage physical fitness, confidence, discipline and a healthy competitive spirit among our young learners. Join us in celebrating the talent, determination and sporting spirit of our students.",
+        poster: "/images/events/2026/urja-26-sports-day.jpeg",
+        posterAlt:
+          "Urja-26 Sports Day poster by Little Gems School, held on 20 December 2026 at Aditi Lawn",
+        posterWidth: 1199,
+        posterHeight: 1312,
+        featured: true,
+      },
       {
         title: "School Reopening Orientation",
         date: "July 2026",
+        startDate: "2026-07-01",
+        endDate: "2026-07-31",
         audience: "All new and returning families",
         summary:
           "A welcome session for parents and students to understand routines, expectations, and the academic year ahead.",
@@ -254,6 +290,8 @@ export const schoolInfo = {
       {
         title: "Monsoon Creativity Week",
         date: "July 2026",
+        startDate: "2026-07-01",
+        endDate: "2026-07-31",
         audience: "Pre-Primary to Class 5",
         summary:
           "A themed week of art, stories, songs, and classroom displays linked to seasonal learning.",
@@ -261,6 +299,8 @@ export const schoolInfo = {
       {
         title: "Grandparents Day Celebration",
         date: "August 2026",
+        startDate: "2026-08-01",
+        endDate: "2026-08-31",
         audience: "Selected classes and families",
         summary:
           "A warm celebration with performances, greetings, and intergenerational participation.",
